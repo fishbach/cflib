@@ -99,6 +99,7 @@ endif()
 # CFLIB_DATA_DIR
 if(NOT CFLIB_DATA_DIR)
     file(REAL_PATH "${CMAKE_CURRENT_LIST_DIR}/.." CFLIB_DATA_DIR)
+    set(CFLIB_DATA_DIR "${CFLIB_DATA_DIR}" CACHE INTERNAL "" FORCE)
 endif()
 
 # cmake modules

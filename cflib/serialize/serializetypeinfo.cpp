@@ -91,8 +91,10 @@ String SerializeTypeInfo::getName(bool absNs) const
     String retval;
     if (absNs) retval = "::";
     retval += ns;
-    retval += "::";
-    retval += typeName;
+    if (!typeName.isEmpty()) {
+        retval += "::";
+        retval += typeName;
+    }
     return retval;
 }
 
