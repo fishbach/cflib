@@ -225,6 +225,17 @@ endfunction()
 
 # API generation
 function(cf_handle_args_dao_remote_apis link_target api_name)
+    # allow to overwrite API name
+    set(found_APINAME FALSE)
+    foreach(part IN LISTS ARG_REMOTE_APIS)
+        if(part STREQUAL "APINAME")
+            set(found_APINAME TRUE)
+        elseif(found_APINAME)
+            set(api_name ${part})
+            break()
+        endif()
+    endforeach()
+
     # dao as lib
     if(ARG_DAO)
         cf_find_sources(sources ${ARG_DAO})
@@ -248,9 +259,16 @@ function(cf_handle_args_dao_remote_apis link_target api_name)
     set(REMOTE_DIR)
     set(REMOTE_APIS)
     set(RMI_SERVICE_TARGETS)
-    set(found_DEST FALSE)
-    set(found_FOR FALSE)
+    set(found_APINAME FALSE)
+    set(found_DEST    FALSE)
+    set(found_FOR     FALSE)
     foreach(part IN LISTS ARG_REMOTE_APIS)
+        # APINAME <name>
+        if(part STREQUAL "APINAME")
+            set(found_APINAME TRUE)
+            continue()
+        endif()
+
         # DEST <destination>
         if(part STREQUAL "DEST")
             set(found_FOR FALSE)
@@ -279,7 +297,9 @@ function(cf_handle_args_dao_remote_apis link_target api_name)
         endif()
 
         # values
-        if(found_DEST)
+        if(found_APINAME)
+            set(found_APINAME FALSE)
+        elseif(found_DEST)
             set(found_DEST FALSE)
             set(REMOTE_DIR "${part}")
         elseif(found_FOR)
