@@ -18,8 +18,8 @@ file(REAL_PATH "${PACKAGE_PREFIX_DIR}/@CMAKE_INSTALL_LIBDIR@/cmake/cflib" CFLIB_
 set(CFLIB_DATA_DIR  "${CFLIB_DATA_DIR}"  CACHE INTERNAL "" FORCE)
 set(CFLIB_CMAKE_DIR "${CFLIB_CMAKE_DIR}" CACHE INTERNAL "" FORCE)
 
-include(Build.cmake)
-include(Util.cmake)
+include("${CFLIB_CMAKE_DIR}/Build.cmake")
+include("${CFLIB_CMAKE_DIR}/Util.cmake")
 @CFLIB_INSTALL_GENERATORS_FROM_PATH@
 
 macro(cf_project_config)
