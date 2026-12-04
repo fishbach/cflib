@@ -23,21 +23,13 @@ if(NOT cf_config_file_path)
 endif()
 
 # config options
+option(CFLIB_BUILD_TESTS              "activate build for tests"                               ON )
 option(USE_FETCHCONTENT               "use FetchContent for required libs"                     ON )
 option(ENABLE_CCACHE                  "enable ccache"                                          ON )
 option(ENABLE_PCH                     "enable precompiled headers (PCH)"                       ON )
 option(ENABLE_PSQL                    "enable PostgreSQL"                                      OFF)
 option(ENABLE_SQLITE                  "enable SQLite"                                          OFF)
-option(CFLIB_ONLY_GENERATORS          "only generators are build"                              OFF)
 option(CFLIB_USE_GENERATORS_FROM_PATH "generators will be used from system PATH and not build" OFF)
-
-if(CFLIB_ONLY_GENERATORS)
-    set(ENABLE_PSQL          OFF)
-    set(ENABLE_SQLITE        OFF)
-    set(CFLIB_BUILD_TESTS    OFF)
-    set(CFLIB_BUILD_BENCH    OFF)
-    set(CFLIB_BUILD_EXAMPLES OFF)
-endif()
 
 # C++20
 set(CMAKE_CXX_STANDARD          20 )
@@ -94,19 +86,4 @@ endif()
 # enable tests
 if(CFLIB_BUILD_TESTS)
     enable_testing()
-endif()
-
-# CFLIB_DATA_DIR
-if(NOT CFLIB_DATA_DIR)
-    file(REAL_PATH "${CMAKE_CURRENT_LIST_DIR}/.." CFLIB_DATA_DIR)
-    set(CFLIB_DATA_DIR "${CFLIB_DATA_DIR}" CACHE INTERNAL "" FORCE)
-endif()
-
-# cmake modules
-include(${CMAKE_CURRENT_LIST_DIR}/Build.cmake)
-include(${CMAKE_CURRENT_LIST_DIR}/Util.cmake)
-
-# If only this file is included, add cflib as a whole.
-if(NOT TARGET cflib_base AND NOT "${CMAKE_CURRENT_LIST_DIR}" STREQUAL "${PROJECT_SOURCE_DIR}/cmake")
-    add_subdirectory(${CMAKE_CURRENT_LIST_DIR}/..)
 endif()

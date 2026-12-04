@@ -51,7 +51,7 @@ string(JOIN "\n" CFLIB_INSTALL_CONFIG_DEPS ${CFLIB_INSTALL_CONFIG_DEPS})
 
 # generators from PATH
 if(CFLIB_USE_GENERATORS_FROM_PATH)
-    set(CFLIB_INSTALL_GENERATORS_FROM_PATH "set(CFLIB_USE_GENERATORS_FROM_PATH ON)")
+    set(CFLIB_INSTALL_GENERATORS_FROM_PATH "set(CFLIB_USE_GENERATORS_FROM_PATH ON CACHE INTERNAL \"\" FORCE)")
     foreach(gen IN LISTS CFLIB_GENERATOR_TARGETS)
         string(APPEND CFLIB_INSTALL_GENERATORS_FROM_PATH "\n    cf_app(${gen} CF_GENERATOR)")
     endforeach()
@@ -65,7 +65,7 @@ endif()
 configure_package_config_file(
     "cmake/cflib-config.cmake.in"
     "${CMAKE_CURRENT_BINARY_DIR}/cflib-config.cmake"
-    INSTALL_DESTINATION ${CMAKE_INSTALL_DATADIR}/cmake/cflib
+    INSTALL_DESTINATION ${CMAKE_INSTALL_LIBDIR}/cmake/cflib
 )
 install(
     FILES       "${CMAKE_CURRENT_BINARY_DIR}/cflib-config.cmake"

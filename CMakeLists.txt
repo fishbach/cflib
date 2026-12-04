@@ -12,15 +12,29 @@ project(
     LANGUAGES C CXX
 )
 
-option(CFLIB_BUILD_TESTS    "activate build for tests"      ON                     )
-option(CFLIB_BUILD_BENCH    "activate build for benchmarks" ${PROJECT_IS_TOP_LEVEL})
-option(CFLIB_BUILD_EXAMPLES "activate build for examples"   ${PROJECT_IS_TOP_LEVEL})
+# search config, configure build options and compiler settings
+include("cmake/ProjectConfig.cmake")
 
-if(NOT COMMAND cf_lib)
-    include(cmake/ProjectConfig.cmake)
+# options
+option(CFLIB_BUILD_BENCH     "activate build for benchmarks" ${PROJECT_IS_TOP_LEVEL})
+option(CFLIB_BUILD_EXAMPLES  "activate build for examples"   ${PROJECT_IS_TOP_LEVEL})
+option(CFLIB_ONLY_GENERATORS "only generators are build"     OFF                    )
+if(CFLIB_ONLY_GENERATORS)
+    set(ENABLE_PSQL          OFF)
+    set(ENABLE_SQLITE        OFF)
+    set(CFLIB_BUILD_TESTS    OFF)
+    set(CFLIB_BUILD_BENCH    OFF)
+    set(CFLIB_BUILD_EXAMPLES OFF)
 endif()
-include(cmake/DependencyConfig.cmake)
 
+# cmake modules
+include(cmake/DependencyConfig.cmake)
+include(cmake/Build.cmake)
+include(cmake/Util.cmake)
+include(cmake/Vars.cmake)
+
+# the meat
+add_subdirectory(cflib)
 cf_add_other(cflib_files
     .gitignore
     COPYING
@@ -29,11 +43,12 @@ cf_add_other(cflib_files
     js/*
 )
 
-add_subdirectory(cflib)
+# examples
 if(CFLIB_BUILD_EXAMPLES)
     add_subdirectory(examples)
 endif()
 
+# install
 if(PROJECT_IS_TOP_LEVEL)
     include(cmake/Install.cmake)
 endif()
