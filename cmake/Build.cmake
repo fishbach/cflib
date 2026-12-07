@@ -41,6 +41,7 @@ function(cf_app app)
 
     # use compiled generators (cross compile)
     if(ARG_CF_GENERATOR)
+        set_property(GLOBAL APPEND PROPERTY CFLIB_GENERATOR_TARGETS ${app})
         if(CFLIB_USE_GENERATORS_FROM_PATH)
             find_program(generator_path NAMES ${app} REQUIRED)
             add_executable(${app} IMPORTED GLOBAL)
@@ -48,7 +49,6 @@ function(cf_app app)
             unset(generator_path CACHE)
             return()
         endif()
-        set_property(GLOBAL APPEND PROPERTY CFLIB_GENERATOR_TARGETS ${app})
     endif()
 
     # sources, libs and general config
