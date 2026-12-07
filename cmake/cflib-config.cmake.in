@@ -20,6 +20,7 @@ set(CFLIB_CMAKE_DIR "${CFLIB_CMAKE_DIR}" CACHE INTERNAL "" FORCE)
 
 include("${CFLIB_CMAKE_DIR}/Build.cmake")
 include("${CFLIB_CMAKE_DIR}/Util.cmake")
+
 @CFLIB_INSTALL_GENERATORS_FROM_PATH@
 
 macro(cf_project_config)
