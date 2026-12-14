@@ -245,7 +245,7 @@ function(cf_handle_args_dao_remote_apis link_target api_name)
             add_library(${api_name}_dao ${sources})
         endif()
         cf_configure_target(${api_name}_dao FALSE "" TRUE FALSE)
-        target_include_directories(${api_name}_dao PUBLIC "${CMAKE_CURRENT_SOURCE_DIR}")
+        target_include_directories(${api_name}_dao PUBLIC "$<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>")
         target_link_libraries(${api_name}_dao PUBLIC cflib_dao cflib_serialize)
         target_link_libraries(${link_target} PUBLIC ${api_name}_dao)
     endif()
@@ -371,7 +371,7 @@ function(cf_generate_api)
             add_library(${api_name}_services)
         endif()
         add_library(${api_name}::services ALIAS ${api_name}_services)
-        target_include_directories(${api_name}_services PUBLIC "${REMOTE_ABS_DIR}/cpp")
+        target_include_directories(${api_name}_services PUBLIC "$<BUILD_INTERFACE:${REMOTE_ABS_DIR}/cpp>")
         target_link_libraries(${api_name}_services PUBLIC cflib_net)
         if(ARG_DAO)
             target_link_libraries(${api_name}_services PUBLIC ${api_name}_dao)
@@ -391,8 +391,12 @@ function(cf_generate_api)
                     "${REMOTE_ABS_DIR}/cpp/remote/${file}.cpp"
                 )
                 target_sources(${api_name}_services
-                    PUBLIC  "${REMOTE_DIR}/cpp/remote/${file}.h"
-                    PRIVATE "${REMOTE_DIR}/cpp/remote/${file}.cpp"
+                    PUBLIC FILE_SET HEADERS
+                        BASE_DIRS "${REMOTE_DIR}/cpp"
+                        FILES
+                            "${REMOTE_DIR}/cpp/remote/${file}.h"
+                    PRIVATE
+                        "${REMOTE_DIR}/cpp/remote/${file}.cpp"
                 )
             endforeach()
         endforeach()
