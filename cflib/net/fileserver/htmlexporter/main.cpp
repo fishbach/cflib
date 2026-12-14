@@ -15,13 +15,15 @@ using namespace cflib::util;
 
 namespace {
 
+auto && out = std::cout;
 auto && err = std::cerr;
 
 int showUsage(const ByteArray & executable)
 {
     err << "Usage: " << executable.toStdString() << " <src> <dest>" << std::endl
         << "Options:"                                               << std::endl
-        << "  -h, --help  => this help"                             << std::endl;
+        << "  -h, --help    => this help"                           << std::endl
+        << "  -v, --version => show version"                        << std::endl;
     return 1;
 }
 
@@ -30,9 +32,15 @@ int showUsage(const ByteArray & executable)
 int main(int argc, char *argv[])
 {
     CmdLine cmdLine(argc, argv);
-    Option help('h', "help"); cmdLine << help;
-    Arg srcDest(false, true); cmdLine << srcDest;
-    if (!cmdLine.parse() || help.isSet() || srcDest.count() != 2) return showUsage(cmdLine.executable());
+    Option help  ('h', "help"   ); cmdLine << help;
+    Option verOpt('v', "version"); cmdLine << verOpt;
+    Arg srcDest(true, true); cmdLine << srcDest;
+    if (!cmdLine.parse() || help.isSet() || (!verOpt.isSet() && srcDest.count() != 2)) return showUsage(cmdLine.executable());
+
+    if (verOpt.isSet()) {
+        out << "version: " << PROJECT_VERSION_MAJOR << "." << PROJECT_VERSION_MINOR << "." << PROJECT_VERSION_PATCH << std::endl;
+        return 0;
+    }
 
     FileServerBase fs(srcDest[0]);
     fs.exportTo(srcDest[1]);
